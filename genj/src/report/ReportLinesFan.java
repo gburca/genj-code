@@ -92,7 +92,7 @@ public class ReportLinesFan extends Report {
 	//	indiList.add(indi);
 	//indiList.add(new Integer(1));
 	indiList.add(indi);
-	indiList.add(new Integer(1));
+	indiList.add(Integer.valueOf(1));
 	pageNo = 1;
 
 	while (!indiList.isEmpty()){
@@ -141,7 +141,7 @@ public class ReportLinesFan extends Report {
 			" i");
 	} else {
 	    indiList.add(indi);
-	    indiList.add(new Integer(gen));
+	    indiList.add(Integer.valueOf(gen));
 	    writer.println(" "+(in-1)+
 			" "+(ah-lev)+
 			" "+(indiList.size()/2+pageNo)+

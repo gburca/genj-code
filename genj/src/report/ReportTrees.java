@@ -154,7 +154,7 @@ public class ReportTrees extends Report {
             println(translate("grandtotal",grandtotal));
 
             if (loners>0) {
-                Object[] msgargs = {new Integer(loners), new Integer(minGroupSize)};
+                Object[] msgargs = {Integer.valueOf(loners), Integer.valueOf(minGroupSize)};
                 println("\n"+translate("loners",msgargs));
             }
 

@@ -127,7 +127,7 @@ public class ReportLoader {
     for (File file : file2reportclass.keySet()) {
       String clazz = (String)file2reportclass.get(file); 
       try {
-        Report r = (Report)cl.loadClass(clazz).newInstance();
+        Report r = (Report)cl.loadClass(clazz).getDeclaredConstructor().newInstance();
         r.putFile(file);
         if (!isReportsInClasspath&&r.getClass().getClassLoader()!=cl) {
           ReportView.LOG.warning("Reports are in classpath and can't be reloaded");

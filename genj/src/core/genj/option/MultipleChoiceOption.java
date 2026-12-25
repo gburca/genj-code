@@ -99,7 +99,7 @@ public abstract class MultipleChoiceOption extends PropertyOption {
 
   /** setter for index */
   protected void setIndex(int i) {
-    option.setValue(new Integer(i));
+    option.setValue(Integer.valueOf(i));
   }
 
   /** getter for choice */

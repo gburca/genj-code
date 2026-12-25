@@ -805,9 +805,9 @@ public abstract class PropertyOption extends Option {
       map.put(TextAttribute.FAMILY, family);
 
       try {
-        map.put(TextAttribute.SIZE, new Float(getAttribute(string, SIZE)));
+        map.put(TextAttribute.SIZE, Float.valueOf(getAttribute(string, SIZE)));
       } catch (Throwable t) {
-        map.put(TextAttribute.SIZE, new Float(11F));
+        map.put(TextAttribute.SIZE, Float.valueOf(11F));
       }
 
       // done

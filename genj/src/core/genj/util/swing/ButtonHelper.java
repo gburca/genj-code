@@ -119,7 +119,7 @@ public class ButtonHelper {
    */  
   private AbstractButton createButton(Class type) {
     try {
-      return (AbstractButton)type.newInstance();
+      return (AbstractButton)type.getDeclaredConstructor().newInstance();
     } catch (Throwable t) {
       throw new IllegalStateException("Couldn't create AbstractButton for "+buttonType);
     }

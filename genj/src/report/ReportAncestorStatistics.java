@@ -138,8 +138,8 @@ public class ReportAncestorStatistics extends Report {
         println();
 
         // Print factors
-        println(translate("implex_factor", new Double(dImplexFactor)));
-        println(translate("consanguinity_factor", new Double(dConsanguinityFactor)));
+        println(translate("implex_factor", Double.valueOf(dImplexFactor)));
+        println(translate("consanguinity_factor", Double.valueOf(dConsanguinityFactor)));
         println();
     }
 

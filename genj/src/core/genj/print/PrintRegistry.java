@@ -231,7 +231,7 @@ public class PrintRegistry extends Registry {
       return def;
     // try to instantiate appropriate attr
     try {
-      return type.getConstructor(new Class[]{Integer.TYPE}).newInstance(new Object[]{new Integer(i)});
+      return type.getConstructor(new Class[]{Integer.TYPE}).newInstance(new Object[]{Integer.valueOf(i)});
     } catch (Throwable t) {
       return def;
     }

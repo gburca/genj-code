@@ -523,7 +523,7 @@ public class ReportSosa extends Report {
     void start(Indi indi, Document doc) {
       formatStart(indi, doc);
       List list = new ArrayList(3);
-      list.add(new Integer(startSosa));
+      list.add(Integer.valueOf(startSosa));
       list.add(indi);
       Fam[] fams = indi.getFamiliesWhereSpouse();
       if ((fams != null) && (fams.length > 0)) {
@@ -567,13 +567,13 @@ public class ReportSosa extends Report {
        if (famc!=null)  {
          Indi father = famc.getHusband();
          if (father!=null) {
-           nextGeneration.add(new Integer(sosa*2));
+           nextGeneration.add(Integer.valueOf(sosa*2));
            nextGeneration.add(father);
            nextGeneration.add(famc);
          }
          Indi mother = famc.getWife();
          if (mother!=null) {
-           nextGeneration.add(new Integer(sosa*2+1));
+           nextGeneration.add(Integer.valueOf(sosa*2+1));
            nextGeneration.add(mother);
            nextGeneration.add(famc);
          }

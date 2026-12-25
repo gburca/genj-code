@@ -161,7 +161,7 @@ public class PropertyEvent extends Property {
     // patch - no known EVEN
     if (getTag().equals("EVEN"))
       return null;
-    return new Boolean(knownToHaveHappened);
+    return Boolean.valueOf(knownToHaveHappened);
   }
 
   /**

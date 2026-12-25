@@ -154,7 +154,7 @@ public class Action2 extends AbstractAction {
    * acessor - mnemonic
    */
   public Action2 setMnemonic(char c) {
-    super.putValue(KEY_MNEMONIC, c==0 ? null : new Integer(c));
+    super.putValue(KEY_MNEMONIC, c==0 ? null : Integer.valueOf(c));
     return this;
   }
   

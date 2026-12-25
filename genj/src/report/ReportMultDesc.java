@@ -134,7 +134,7 @@ public class ReportMultDesc extends Report {
     for (int i = 0; i < indis.length; i++) {
       Indi indi = indis[i];
       output.title(indi,doc);
-      iterate(indi, 1, (new Integer(i+1).toString()), done, doc);
+      iterate(indi, 1, (Integer.valueOf(i+1).toString()), done, doc);
     }
 
     output.statistiques(doc);

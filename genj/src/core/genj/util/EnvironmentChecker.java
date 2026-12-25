@@ -143,7 +143,7 @@ public class EnvironmentChecker {
       
       // check memory
       Runtime r = Runtime.getRuntime();
-      LOG.log(Level.INFO, "Memory Max={0}/Total={1}/Free={2}", new Long[]{new Long(r.maxMemory()), new Long(r.totalMemory()), new Long(r.freeMemory())});
+      LOG.log(Level.INFO, "Memory Max={0}/Total={1}/Free={2}", new Long[]{Long.valueOf(r.maxMemory()), Long.valueOf(r.totalMemory()), Long.valueOf(r.freeMemory())});
 
       // DONE
     } catch (Throwable t) {

@@ -167,7 +167,7 @@ public class App {
         LOG.info("Startup");
         
         // patch JPopupMenu consuming events on close
-        UIManager.put("PopupMenu.consumeEventOnClose", new Boolean(false));
+        UIManager.put("PopupMenu.consumeEventOnClose", Boolean.valueOf(false));
         
         // setup control center
         workbench = new Workbench(new Shutdown());

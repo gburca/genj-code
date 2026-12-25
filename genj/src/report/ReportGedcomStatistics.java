@@ -333,37 +333,37 @@ public class ReportGedcomStatistics extends Report {
             reportOccupations(occupations, sortOccupationsByName? gedcom.getCollator() : null);
 
         if(analyzeBirthPlaces) {
-            println(translate("birthPlaces")+": "+new Integer(births.places.getKeys().size()));
+            println(translate("birthPlaces")+": "+Integer.valueOf(births.places.getKeys().size()));
             reportPlaces(reportIndisToBirthPlaces, sortBirthPlacesByName ? gedcom.getCollator() : null, births);
         }
 
         if(analyzeBaptismPlaces) {
-            println(translate("baptismPlaces")+": "+new Integer(baptisms.places.getKeys().size()));
+            println(translate("baptismPlaces")+": "+Integer.valueOf(baptisms.places.getKeys().size()));
             reportPlaces(reportIndisToBaptismPlaces, sortBaptismPlacesByName ? gedcom.getCollator() : null, baptisms);
         }
 
         if(analyzeMarriagePlaces) {
-            println(translate("marriagePlaces")+": "+new Integer(marriages.places.getKeys().size()));
+            println(translate("marriagePlaces")+": "+Integer.valueOf(marriages.places.getKeys().size()));
             reportPlaces(reportIndisToMarriagePlaces, sortMarriagePlacesByName ? gedcom.getCollator() : null, marriages);
         }
 
         if(analyzeEmigrationPlaces) {
-            println(translate("emigrationPlaces")+": "+new Integer(emigrations.places.getKeys().size()));
+            println(translate("emigrationPlaces")+": "+Integer.valueOf(emigrations.places.getKeys().size()));
             reportPlaces(reportIndisToEmigrationPlaces, sortEmigrationPlacesByName ? gedcom.getCollator() : null, emigrations);
         }
 
         if(analyzeImmigrationPlaces) {
-            println(translate("immigrationPlaces")+": "+new Integer(immigrations.places.getKeys().size()));
+            println(translate("immigrationPlaces")+": "+Integer.valueOf(immigrations.places.getKeys().size()));
             reportPlaces(reportIndisToImmigrationPlaces, sortImmigrationPlacesByName ? gedcom.getCollator() : null, immigrations);
         }
 
         if(analyzeNaturalizationPlaces) {
-            println(translate("naturalizationPlaces")+": "+new Integer(naturalizations.places.getKeys().size()));
+            println(translate("naturalizationPlaces")+": "+Integer.valueOf(naturalizations.places.getKeys().size()));
             reportPlaces(reportIndisToNaturalizationPlaces, sortNaturalizationPlacesByName ? gedcom.getCollator() : null, naturalizations);
         }
 
         if(analyzeDeathPlaces) {
-            println(translate("deathPlaces")+": "+new Integer(deaths.places.getKeys().size()));
+            println(translate("deathPlaces")+": "+Integer.valueOf(deaths.places.getKeys().size()));
             reportPlaces(reportIndisToDeathPlaces, sortDeathPlacesByName ? gedcom.getCollator() : null, deaths);
         }
 
@@ -498,7 +498,7 @@ public class ReportGedcomStatistics extends Report {
             case MARRIAGE:
 
                 if(all!=null) {
-                    all.age.add(new Integer(a),indi);
+                    all.age.add(Integer.valueOf(a),indi);
                     all.sumAge=all.sumAge+a;
                     if(a>all.maxAge)
                         all.maxAge=a;
@@ -507,7 +507,7 @@ public class ReportGedcomStatistics extends Report {
                         all.minAge=a;
                 }
 
-                single.age.add(new Integer(a),indi);
+                single.age.add(Integer.valueOf(a),indi);
                 single.sumAge=single.sumAge+a;
 
                 if(a>single.maxAge)
@@ -521,7 +521,7 @@ public class ReportGedcomStatistics extends Report {
 
                 single.childBirthNumber++;
                 single.sumChildBirthAge = single.sumChildBirthAge + a;
-                single.childBirthAge.add(new Integer(a), indi);
+                single.childBirthAge.add(Integer.valueOf(a), indi);
 
                 if(a < single.minChildBirthAge)
                     single.minChildBirthAge = a;
@@ -685,7 +685,7 @@ public class ReportGedcomStatistics extends Report {
             }
 
             // analyze number of children
-            families.children.add(new Integer(children.length), fam);
+            families.children.add(Integer.valueOf(children.length), fam);
 
             if(children.length > 0)
                 families.withChildren++;
@@ -744,12 +744,12 @@ public class ReportGedcomStatistics extends Report {
                     else {
                         // we have several indis to print
                         // min. age
-                        printMinMaxAge(indent, "minAge", stats.minAge, stats.age.getReferences(new Integer(stats.minAge)));
+                        printMinMaxAge(indent, "minAge", stats.minAge, stats.age.getReferences(Integer.valueOf(stats.minAge)));
                         // average age
                         age = calculateAverageAge(stats.sumAge,stats.age.getSize());
                         println(getIndent(indent)+translate("avgAge")+" "+new Delta(age[2], age[1], age[0]));
                         // max. age
-                        printMinMaxAge(indent, "maxAge", stats.maxAge, stats.age.getReferences(new Integer(stats.maxAge)));
+                        printMinMaxAge(indent, "maxAge", stats.maxAge, stats.age.getReferences(Integer.valueOf(stats.maxAge)));
                     }
                 }
                 else
@@ -770,12 +770,12 @@ public class ReportGedcomStatistics extends Report {
                     else{
                         // we have several indis to print
                         // min. age
-                        printMinMaxAge(indent, "minAge", stats.minChildBirthAge, stats.childBirthAge.getReferences(new Integer(stats.minChildBirthAge)));
+                        printMinMaxAge(indent, "minAge", stats.minChildBirthAge, stats.childBirthAge.getReferences(Integer.valueOf(stats.minChildBirthAge)));
                         // avg age
                         age = calculateAverageAge(stats.sumChildBirthAge,stats.childBirthNumber);
                         println(getIndent(indent)+translate("avgAge")+" "+new Delta(age[2], age[1], age[0]));
                         // max. age
-                        printMinMaxAge(indent, "maxAge", stats.maxChildBirthAge, stats.childBirthAge.getReferences(new Integer(stats.maxChildBirthAge)));
+                        printMinMaxAge(indent, "maxAge", stats.maxChildBirthAge, stats.childBirthAge.getReferences(Integer.valueOf(stats.maxChildBirthAge)));
                     }
                 }
                 else
@@ -854,7 +854,7 @@ public class ReportGedcomStatistics extends Report {
      * @param indent level for indent printing
      **/
     private void printChildren(StatisticsFamilies families, int childs, int indent) {
-        Iterator it = families.children.getReferences(new Integer(childs)).iterator();
+        Iterator it = families.children.getReferences(Integer.valueOf(childs)).iterator();
         while(it.hasNext()) {
             Fam fam = (Fam)it.next();
             println(getIndent(indent+2)+translate("entity", fam.getId(), fam.toString() ));

@@ -673,7 +673,7 @@ public class ReportFlashList extends Report {
     Object result = index.get(key);
     if (result==null) {
       try {
-        result = fallback.newInstance();
+        result = fallback.getDeclaredConstructor().newInstance();
       } catch (Throwable t) {
         t.printStackTrace();
         throw new IllegalArgumentException("can't instantiate fallback "+fallback);

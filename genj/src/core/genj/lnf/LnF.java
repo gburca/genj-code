@@ -163,7 +163,7 @@ public class LnF {
     
     // create an instance once
     if (instance==null) 
-      instance = (LookAndFeel)cl.loadClass(type).newInstance();      
+      instance = (LookAndFeel)cl.loadClass(type).getDeclaredConstructor().newInstance();      
     
     // Reset Metal's current theme (some L&Fs change it)
     if (instance.getClass()==javax.swing.plaf.metal.MetalLookAndFeel.class) {
@@ -259,7 +259,11 @@ public class LnF {
       UIManager.getLookAndFeelDefaults().put("ClassLoader",getCL());
       UIManager.getDefaults().put("ClassLoader",getCL());
       
-      UIManager.setLookAndFeel(getInstance());
+      // let swing instantiate the system l&f - its class is not accessible to us in Java >= 9
+      if (type.equals(UIManager.getSystemLookAndFeelClassName()))
+        UIManager.setLookAndFeel(type);
+      else
+        UIManager.setLookAndFeel(getInstance());
       
     } catch (ClassNotFoundException cnfe) {
       LOG.warning(prefix+" is not accessible (ClassNotFoundException)");

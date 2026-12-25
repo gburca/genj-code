@@ -331,7 +331,7 @@ public class Workbench extends JPanel implements SelectionSink {
           return DialogHelper.openDialog(origin.getName(), DialogHelper.QUESTION_MESSAGE, RES.getString("cc.provide_password"), "", Workbench.this);
         }
         public void handleWarning(int line, String warning, Context context) {
-          warnings.add(new ViewContext(RES.getString("cc.open.warning", new Object[] { new Integer(line), warning}), context));
+          warnings.add(new ViewContext(RES.getString("cc.open.warning", new Object[] { Integer.valueOf(line), warning}), context));
         }
       })));
 

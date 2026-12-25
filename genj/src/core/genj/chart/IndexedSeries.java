@@ -239,7 +239,7 @@ public class IndexedSeries {
     }
 
     public Number getValue(int i) {
-      return new Float(series.get(i));
+      return Float.valueOf(series.get(i));
     }
     
   } //PieDatasetImpl
@@ -306,14 +306,14 @@ public class IndexedSeries {
      * item x for seriex
      */
     public Number getX(int s, int i) {
-      return new Integer(start + i);
+      return Integer.valueOf(start + i);
     }
 
     /**
      * item y for seriex
      */
     public Number getY(int s, int i) {
-      return new Float(series[s].get(start+i));
+      return Float.valueOf(series[s].get(start+i));
     }
 
 	@Override
@@ -392,7 +392,7 @@ public class IndexedSeries {
 
     /** value for col, row */
     public Number getValue(int row, int col) {
-      return new Float(series[row].get(col));
+      return Float.valueOf(series[row].get(col));
     }
     
     /** #rows */

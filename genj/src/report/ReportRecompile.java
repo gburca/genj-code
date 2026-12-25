@@ -49,7 +49,7 @@ public class ReportRecompile extends Report {
     // do the compile
     Object rc = null;
     try {
-      Object javac = Class.forName("com.sun.tools.javac.Main").newInstance();
+      Object javac = Class.forName("com.sun.tools.javac.Main").getDeclaredConstructor().newInstance();
       rc = javac.getClass().getMethod("compile", new Class[]{ new String[0].getClass(), PrintWriter.class } )
             .invoke(javac, new Object[]{ args.toArray(new String[args.size()]), getOut() });
     } catch (Throwable t) {

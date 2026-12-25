@@ -172,7 +172,7 @@ public class XYSeries {
      */
     public Number getX(int i, int item) {
       Point2D.Float p = series[i].getPointByIndex(item);
-      return new Float(p.x);
+      return Float.valueOf(p.x);
     }
 
     /**
@@ -180,7 +180,7 @@ public class XYSeries {
      */
     public Number getY(int i, int item) {
       Point2D.Float p = series[i].getPointByIndex(item);
-      return new Float(p.y);
+      return Float.valueOf(p.y);
     }
 
 	@Override

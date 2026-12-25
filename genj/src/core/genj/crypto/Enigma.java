@@ -42,7 +42,7 @@ public abstract class Enigma {
   public static Enigma getInstance(String password) {
     
     try {
-      return ((Enigma)Class.forName(IMPL).newInstance()).init(password);
+      return ((Enigma)Class.forName(IMPL).getDeclaredConstructor().newInstance()).init(password);
     } catch (Throwable t) {
       return null;
     }

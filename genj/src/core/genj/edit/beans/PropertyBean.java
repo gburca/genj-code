@@ -114,7 +114,7 @@ public abstract class PropertyBean extends JPanel implements ContextProvider {
       try {
         List<PropertyBean> cache = new ArrayList<PropertyBean>(CACHE_PRELOAD);
         for (int j=0;j<CACHE_PRELOAD;j++)
-          cache.add((PropertyBean)PROPERTY2BEANTYPE[i+1].newInstance());
+          cache.add((PropertyBean)PROPERTY2BEANTYPE[i+1].getDeclaredConstructor().newInstance());
         result.put((Class<? extends PropertyBean>)PROPERTY2BEANTYPE[i+1], cache);
       } catch (Throwable t) {
         LOG.log(Level.WARNING, "can't instantiate bean "+PROPERTY2BEANTYPE[i+1], t);
@@ -158,7 +158,7 @@ public abstract class PropertyBean extends JPanel implements ContextProvider {
           return bean;
         LOG.log(Level.FINE, "Bean has parent coming out of cache "+bean);
       }
-      return ((PropertyBean)clazz.newInstance());
+      return ((PropertyBean)clazz.getDeclaredConstructor().newInstance());
     } catch (Throwable t) {
       LOG.log(Level.FINE, "Problem with bean lookup "+clazz.getName(), t);
       return new SimpleValueBean();

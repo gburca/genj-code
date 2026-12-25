@@ -142,13 +142,13 @@ public class Phonex implements Phonetics {
         Character a = null, b = null, c = null;
 
         if (location - 1 >= 0 && location - 1 < s.length())
-            a = new Character(s.charAt(location - 1));
+            a = Character.valueOf(s.charAt(location - 1));
 
         if (location >= 0 && location < s.length())
-            b = new Character(s.charAt(location));
+            b = Character.valueOf(s.charAt(location));
 
         if (location + 1 >= 0 && location + 1 < s.length())
-            c = new Character(s.charAt(location + 1));
+            c = Character.valueOf(s.charAt(location + 1));
 
         return getCode(a, b, c);
     }

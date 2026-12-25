@@ -110,7 +110,7 @@ import spin.Spin;
       }
     }
     
-    changes.setText(commits>0?RES.getString("stat.commits", new Integer(commits)):"");
+    changes.setText(commits>0?RES.getString("stat.commits", Integer.valueOf(commits)):"");
   }
   
   public void gedcomWriteLockReleased(Gedcom gedcom) {
