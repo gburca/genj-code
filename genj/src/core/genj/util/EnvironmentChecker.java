@@ -65,7 +65,8 @@ public class EnvironmentChecker {
 
     String version = getProperty("java.version", "", "Checking Java VM version");
     try {
-      numCheck = Integer.valueOf(version.substring(0, version.indexOf('.')));
+      // initial releases have no minor version, e.g. "27" or "27-ea"
+      numCheck = Integer.parseInt(version.split("[^0-9]", 2)[0]);
     } catch (NumberFormatException e) {
       numCheck = 0;
     }

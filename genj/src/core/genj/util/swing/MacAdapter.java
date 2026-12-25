@@ -22,8 +22,12 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */package genj.util.swing;
 
+import java.awt.Desktop;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -103,6 +107,85 @@ public abstract class MacAdapter {
 		}
 	}
 
+	/**
+	 * Adapter for Java 9 and higher, where com.apple.eawt was replaced by
+	 * handlers on java.awt.Desktop. Uses reflection to stay compatible with
+	 * Java 8.
+	 */
+	private static class DesktopAdapter extends MacAdapter {
+
+		private boolean installed;
+
+		static boolean isSupported() {
+			try {
+				Class.forName("java.awt.desktop.AboutHandler");
+				return true;
+			} catch (ClassNotFoundException e) {
+				return false;
+			}
+		}
+
+		@Override
+		public void install(String name) {
+			System.setProperty("apple.laf.useScreenMenuBar", "true");
+			System.setProperty("apple.awt.application.name", name);
+			installed = true;
+		}
+
+		@Override
+		public boolean isInstalled() {
+			return installed;
+		}
+
+		@Override
+		public void setPreferencesListener(ActionListener listener) {
+			setHandler("Preferences", listener);
+		}
+
+		@Override
+		public void setAboutListener(ActionListener listener) {
+			setHandler("About", listener);
+		}
+
+		@Override
+		public void setQuitListener(ActionListener listener) {
+			setHandler("Quit", listener);
+		}
+
+		private void setHandler(String type, final ActionListener listener) {
+			try {
+				Class<?> handler = Class.forName("java.awt.desktop." + type + "Handler");
+				Object proxy = Proxy.newProxyInstance(MacAdapter.class.getClassLoader(),
+						new Class<?>[] { handler }, new InvocationHandler() {
+					public Object invoke(Object self, Method method, Object[] args) throws Throwable {
+						if (method.getDeclaringClass() == Object.class) {
+							if ("equals".equals(method.getName()))
+								return self == args[0];
+							if ("hashCode".equals(method.getName()))
+								return System.identityHashCode(self);
+							return "MacAdapter handler";
+						}
+						// the listener shuts down the application itself, so
+						// keep the system from terminating it
+						if ("handleQuitRequestWith".equals(method.getName()))
+							Class.forName("java.awt.desktop.QuitResponse")
+									.getMethod("cancelQuit").invoke(args[1]);
+						listener.actionPerformed(new ActionEvent(DesktopAdapter.this,
+								ActionEvent.ACTION_PERFORMED, "mac"));
+						return null;
+					}
+				});
+				Desktop.class.getMethod("set" + type + "Handler", handler)
+						.invoke(Desktop.getDesktop(), proxy);
+			} catch (Throwable throwable) {
+				unexpected(throwable);
+			}
+		}
+	}
+
+	/**
+	 * Adapter for Java 8
+	 */
 	private static class Real extends MacAdapter {
 
 		private ActionListener preferencesAction;
@@ -228,7 +311,7 @@ public abstract class MacAdapter {
 		if (adapter == null) {
 			if (isMac()) {
 				try {
-					adapter = new Real();
+					adapter = DesktopAdapter.isSupported() ? new DesktopAdapter() : new Real();
 				} catch (Throwable throwable) {
 					unexpected(throwable);
 
